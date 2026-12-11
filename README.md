@@ -61,7 +61,9 @@ goose-debugger.git checkout that `lldb/goose_lldb.py` is copied from
 (default `~/Dev/Goose/goose-debugger.git`), and `$OUT` is the output
 directory (default `build/` here). The program uses threads, so it is built
 with `goose build`. The TinyCC JIT cannot run it. gslib is fetched at
-v0.9.2 (the first release with `regex`) on the first build.
+v0.9.8 on the first build, with goose-crypto v0.9.8, which gslib declares
+as a dependency since v0.9.5 (the adapter uses none of it, but only the
+root file can declare packages).
 
 The result has a snapshot's layout:
 
