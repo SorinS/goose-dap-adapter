@@ -61,10 +61,8 @@ goose-debugger.git checkout that `lldb/goose_lldb.py` is copied from
 (default `~/Dev/Goose/goose-debugger.git`), and `$OUT` is the output
 directory (default `build/` here). The program uses threads, so it is built
 with `goose build`. The TinyCC JIT cannot run it. It needs goose v2026.7
-or later, whose std `regex` has `\b` and the anchors. gslib 1.0.0 is
-fetched on the first build, with goose-crypto 1.0.0, which gslib declares
-as a dependency (the adapter uses none of it, but only the root file can
-declare packages).
+or later, whose std `regex` has `\b` and the anchors. goose-sys 1.0.0 is
+fetched on the first build.
 
 The result has a snapshot's layout:
 
@@ -156,9 +154,10 @@ DAP requests.
 
 ## Platforms
 
-Only macOS arm64 was tested. The code uses gslib (`sys`, `sys.process`,
-`sys.unix`) and std (`regex` among it) only, and needs no C of its own. Things that may need
-attention elsewhere:
+The DAP tests (goose-debugger.git's `dap/test`) pass on macOS arm64, Linux
+x86-64 and Windows x64. The code uses goose-sys (`sys`, `sys.process`,
+`sys.unix`) and std (`regex` among it) only, and needs no C of its own.
+Notes per platform:
 
 - **Windows.** SIGPIPE and SIGINT handling are POSIX only: `unix::ignore`
   and `unix::notify` return ENOTSUP there and are skipped. `run_capture`
