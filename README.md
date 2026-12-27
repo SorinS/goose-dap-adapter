@@ -61,8 +61,10 @@ goose-debugger.git checkout that `lldb/goose_lldb.py` is copied from
 (default `~/Dev/Goose/goose-debugger.git`), and `$OUT` is the output
 directory (default `build/` here). The program uses threads, so it is built
 with `goose build`. The TinyCC JIT cannot run it. It needs goose v2026.7
-or later, whose std `regex` has `\b` and the anchors. goose-sys 1.0.0 is
-fetched on the first build.
+or later, whose std `regex` has `\b` and the anchors: an older goose
+compiles it, but it stops at startup, where its patterns are compiled. The
+programs it debugs can be built with goose v2026.5 or later, the first
+release with `-g`. goose-sys 1.0.0 is fetched on the first build.
 
 The result has a snapshot's layout:
 
